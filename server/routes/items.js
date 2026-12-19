@@ -227,13 +227,15 @@ router.post(
       // Return detailed error information to the frontend
       const errorResponse = {
         error: {
-          message: err.message,
+          message: err.body?.error_message ?? err.message,
           type: err.body?.error_type,
           code: err.body?.error_code,
           display_message: err.body?.display_message,
         },
       };
-      res.status(err.statusCode || 500).json(errorResponse);
+      res
+        .status(err.statusCode >= 400 ? err.statusCode : 500)
+        .json(errorResponse);
     }
   })
 );

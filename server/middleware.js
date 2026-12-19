@@ -34,7 +34,7 @@ const errorHandler = (err, req, res, next) => {
   // handle errors from the Plaid api.
   if (error instanceof PlaidError)
     error = new Boom.Boom(error.body?.error_message ?? error.message, {
-      statusCode: error.statusCode,
+      statusCode: error.statusCode >= 400 ? error.statusCode : 500,
     });
 
   // handle standard javascript errors.

@@ -119,7 +119,11 @@ class PlaidClientWrapper {
   createWrappedClientMethod(clientMethod, resource, method, log) {
     return async (...args) => {
       try {
-        const res = await this.client[resource][method](...args);
+        const result = await this.client[resource][method](...args);
+        // Paginated methods (institutions.get) resolve to a Page; return the
+        // underlying response body like every other method.
+        const res =
+          typeof result?.getNextPage === 'function' ? result.response : result;
         await log(clientMethod, args, res);
         return res;
       } catch (err) {

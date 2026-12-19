@@ -59,7 +59,8 @@ const addLinkSessionItems = async (linkToken, io) => {
         console.log(`LINK SESSION: ${institution.name} was already stored`);
       } else {
         console.error(
-          `LINK SESSION: could not store ${institution?.name ?? 'an Item'}: ${err.body?.error_message ?? err.message}`
+          `LINK SESSION: could not store ${institution?.name ?? 'an Item'}: ` +
+            `${err.body?.error_message ?? err.message}`
         );
       }
     }

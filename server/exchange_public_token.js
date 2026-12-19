@@ -27,8 +27,8 @@ const exchangePublicToken = async ({
   const response = await plaid.itemPublicTokenExchange({
     public_token: publicToken,
   });
-  const accessToken = response.data.access_token;
-  const itemId = response.data.item_id;
+  const accessToken = response.access_token;
+  const itemId = response.item_id;
   const newItem = await createItem(institutionId, accessToken, itemId, userId);
   // The Multi-Item Link webhook and fallback can store the same Item at the same time.
   // If the other one stored it first, there's nothing left to do.

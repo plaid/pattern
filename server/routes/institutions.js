@@ -31,7 +31,7 @@ router.get(
       },
     };
     const response = await plaid.institutionsGet(request);
-    const { institutions } = response.data;
+    const { institutions } = response;
     res.json(toArray(institutions));
   })
 );
@@ -54,7 +54,7 @@ router.get(
       },
     };
     const response = await plaid.institutionsGetById(request);
-    const { institution } = response.data;
+    const { institution } = response;
     res.json(toArray(institution));
   })
 );

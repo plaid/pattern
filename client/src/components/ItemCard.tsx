@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Institution } from 'plaid/dist/api';
+import type { Plaid } from 'plaid';
 import { toast } from 'react-toastify';
 
 import { Button } from './ui/Button.tsx';
@@ -30,7 +30,7 @@ interface Props {
 
 const ItemCard = (props: Props) => {
   const [accounts, setAccounts] = useState<AccountType[]>([]);
-  const [institution, setInstitution] = useState<Institution>({
+  const [institution, setInstitution] = useState<Plaid.Institution>({
     logo: '',
     name: '',
     institution_id: '',
@@ -38,6 +38,7 @@ const ItemCard = (props: Props) => {
     products: [],
     country_codes: [],
     routing_numbers: [],
+    connection_availability: 'SUPPORTED',
   });
   const [showAccounts, setShowAccounts] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);

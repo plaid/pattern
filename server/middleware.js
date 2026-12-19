@@ -3,6 +3,7 @@
  */
 
 const Boom = require('@hapi/boom');
+const { PlaidError } = require('plaid');
 
 /**
  * A higher-order function that wraps an async callback to properly trigger the
@@ -31,9 +32,9 @@ const errorHandler = (err, req, res, next) => {
   let error = err;
 
   // handle errors from the Plaid api.
-  if (error.name === 'PlaidError')
-    error = new Boom.Boom(error.error_message, {
-      statusCode: error.status_code,
+  if (error instanceof PlaidError)
+    error = new Boom.Boom(error.body?.error_message ?? error.message, {
+      statusCode: error.statusCode >= 400 ? error.statusCode : 500,
     });
 
   // handle standard javascript errors.

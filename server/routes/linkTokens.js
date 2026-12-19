@@ -3,6 +3,7 @@
  */
 
 const express = require('express');
+const { PlaidError } = require('plaid');
 const { asyncWrapper } = require('../middleware');
 
 const plaid = require('../plaid');
@@ -32,9 +33,11 @@ const router = express.Router();
 const getPlaidUserId = async (userId, clientUserId) => {
   const { plaid_user_id: plaidUserId } = await retrieveUserById(userId);
   if (plaidUserId != null) return plaidUserId;
-  const { data } = await plaid.userCreate({ client_user_id: clientUserId });
-  await updateUserPlaidUserId(userId, data.user_id);
-  return data.user_id;
+  const { user_id: newPlaidUserId } = await plaid.userCreate({
+    client_user_id: clientUserId,
+  });
+  await updateUserPlaidUserId(userId, newPlaidUserId);
+  return newPlaidUserId;
 };
 
 router.post(
@@ -103,12 +106,12 @@ router.post(
         linkTokenParams.redirect_uri = redirectUri;
       }
       const createResponse = await plaid.linkTokenCreate(linkTokenParams);
-      return res.json(createResponse.data);
+      return res.json(createResponse);
     } catch (err) {
       console.error('Error while creating link token:', err);
-      if (err.response && err.response.data) {
-        console.log('Plaid API error:', err.response.data);
-        return res.status(500).json(err.response.data);
+      if (err instanceof PlaidError && err.body) {
+        console.log('Plaid API error:', err.body);
+        return res.status(500).json(err.body);
       }
       return res.status(500).json({
         error: 'link_token_creation_failed',

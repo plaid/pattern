@@ -3,7 +3,7 @@
  */
 
 const forEach = require('lodash/forEach');
-const { Configuration, PlaidApi, PlaidEnvironments } = require('plaid');
+const { PlaidClient, PlaidEnvironment, PlaidError } = require('plaid');
 
 const {
   createPlaidApiEvent,
@@ -73,59 +73,66 @@ const noAccessTokenLogger = async (
   );
 };
 
-// Plaid client methods used in this app, mapped to their appropriate logging functions.
+// Plaid client methods used in this app, mapped to the SDK resource and method they call and
+// their appropriate logging functions.
 
 const clientMethodLoggingFns = {
-  accountsGet: defaultLogger,
-  institutionsGet: noAccessTokenLogger,
-  institutionsGetById: noAccessTokenLogger,
-  itemPublicTokenExchange: noAccessTokenLogger,
-  itemRemove: defaultLogger,
-  linkTokenCreate: noAccessTokenLogger,
-  linkTokenGet: noAccessTokenLogger,
-  transactionsSync: defaultLogger,
-  transactionsRefresh: defaultLogger,
-  sandboxItemResetLogin: defaultLogger,
-  userCreate: noAccessTokenLogger,
+  accountsGet: ['accounts', 'get', defaultLogger],
+  institutionsGet: ['institutions', 'get', noAccessTokenLogger],
+  institutionsGetById: ['institutions', 'getById', noAccessTokenLogger],
+  itemPublicTokenExchange: ['item', 'exchangePublicToken', noAccessTokenLogger],
+  itemRemove: ['item', 'remove', defaultLogger],
+  linkTokenCreate: ['link', 'createToken', noAccessTokenLogger],
+  linkTokenGet: ['link', 'getToken', noAccessTokenLogger],
+  transactionsSync: ['transactions', 'sync', defaultLogger],
+  transactionsRefresh: ['transactions', 'refresh', defaultLogger],
+  sandboxItemResetLogin: ['sandbox', 'resetItemLogin', defaultLogger],
+  userCreate: ['user', 'create', noAccessTokenLogger],
 };
 // Wrapper for the Plaid client. This allows us to easily log data for all Plaid client requests.
 class PlaidClientWrapper {
   constructor() {
     // Initialize the Plaid client.
 
-    const configuration = new Configuration({
-      basePath: PlaidEnvironments[PLAID_ENV],
-      baseOptions: {
-        headers: {
-          'PLAID-CLIENT-ID': PLAID_CLIENT_ID,
-          'PLAID-SECRET': PLAID_SECRET,
-          'Plaid-Version': '2020-09-14',
-        },
-      },
+    this.client = new PlaidClient({
+      environment:
+        PLAID_ENV === 'production'
+          ? PlaidEnvironment.Production
+          : PlaidEnvironment.Sandbox,
+      clientId: PLAID_CLIENT_ID,
+      secret: PLAID_SECRET,
+      version: '2020-09-14',
     });
 
-    this.client = new PlaidApi(configuration);
-
     // Wrap the Plaid client methods to add a logging function.
-    forEach(clientMethodLoggingFns, (logFn, method) => {
-      this[method] = this.createWrappedClientMethod(method, logFn);
+    forEach(clientMethodLoggingFns, ([resource, method, logFn], name) => {
+      this[name] = this.createWrappedClientMethod(
+        name,
+        resource,
+        method,
+        logFn
+      );
     });
   }
 
   // Allows us to log API request data for troubleshooting purposes.
-  createWrappedClientMethod(clientMethod, log) {
+  createWrappedClientMethod(clientMethod, resource, method, log) {
     return async (...args) => {
       try {
-        const res = await this.client[clientMethod](...args);
+        const result = await this.client[resource][method](...args);
+        // Paginated methods (institutions.get) resolve to a Page; return the
+        // underlying response body like every other method.
+        const res =
+          typeof result?.getNextPage === 'function' ? result.response : result;
         await log(clientMethod, args, res);
         return res;
       } catch (err) {
-        // err.response is absent for non-HTTP failures (network errors, timeouts,
-        // errors thrown inside the SDK); guard so logging never masks the real error.
+        // Non-HTTP failures (network errors, timeouts) have no Plaid error body;
+        // guard so logging never masks the real error.
         await log(
           clientMethod,
           args,
-          err.response?.data ?? { message: err.message }
+          (err instanceof PlaidError && err.body) || { message: err.message }
         );
         throw err;
       }

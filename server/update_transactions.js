@@ -51,8 +51,7 @@ const fetchTransactionUpdates = async plaidItemId => {
       cursor,
       count: batchSize,
     };
-    const response = await plaid.transactionsSync(request);
-    const { data } = response;
+    const data = await plaid.transactionsSync(request);
     // Add this page of results
     added = added.concat(data.added);
     modified = modified.concat(data.modified);
@@ -79,9 +78,7 @@ const updateTransactions = async plaidItemId => {
     access_token: accessToken,
   };
 
-  const {
-    data: { accounts },
-  } = await plaid.accountsGet(request);
+  const { accounts } = await plaid.accountsGet(request);
 
   // Apply the full diff and only then advance the cursor. The cursor must move
   // last so it is never advanced past changes we haven't stored: if any write

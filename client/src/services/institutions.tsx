@@ -6,12 +6,12 @@ import React, {
   useCallback,
   Dispatch,
 } from 'react';
-import { Institution } from 'plaid/dist/api';
+import type { Plaid } from 'plaid';
 
 import { getInstitutionById as apiGetInstitutionById } from './api.tsx';
 
 interface InstitutionsById {
-  [key: string]: Institution;
+  [key: string]: Plaid.Institution;
 }
 interface InstitutionsState {
   institutionsById: InstitutionsById;
@@ -20,7 +20,7 @@ interface InstitutionsState {
 const initialState = {};
 type InstitutionsAction = {
   type: 'SUCCESSFUL_GET';
-  payload: Institution;
+  payload: Plaid.Institution;
 };
 
 interface InstitutionsContextShape extends InstitutionsState {

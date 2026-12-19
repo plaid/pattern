@@ -148,10 +148,10 @@ router.delete(
       // local record in place rather than deleting it while the token is still live.
       console.error(
         `Error removing item ${itemId} from Plaid:`,
-        error.response?.data ?? error.message
+        error.body ?? error.message
       );
       throw new Boom.Boom('Item could not be removed in the Plaid API.', {
-        statusCode: error.response?.status ?? 500,
+        statusCode: error.statusCode ?? 500,
       });
     }
     await deleteItem(itemId);
@@ -228,12 +228,12 @@ router.post(
       const errorResponse = {
         error: {
           message: err.message,
-          type: err.response?.data?.error_type,
-          code: err.response?.data?.error_code,
-          display_message: err.response?.data?.display_message,
+          type: err.body?.error_type,
+          code: err.body?.error_code,
+          display_message: err.body?.display_message,
         },
       };
-      res.status(err.response?.status || 500).json(errorResponse);
+      res.status(err.statusCode || 500).json(errorResponse);
     }
   })
 );
@@ -255,7 +255,7 @@ router.post(
     const resetResponse = await plaid.sandboxItemResetLogin({
       access_token: accessToken,
     });
-    res.json(resetResponse.data);
+    res.json(resetResponse);
   })
 );
 

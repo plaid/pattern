@@ -23,7 +23,7 @@ const exchangePublicToken = require('./exchange_public_token');
 const addLinkSessionItems = async (linkToken, io) => {
   // /link/token/get returns the Plaid user the link token was created for, and the
   // public token and institution of each Item linked with it.
-  const { data } = await plaid.linkTokenGet({ link_token: linkToken });
+  const data = await plaid.linkTokenGet({ link_token: linkToken });
   const user = await retrieveUserByPlaidUserId(data.user_id);
   if (user == null) return undefined;
   const results = (data.link_sessions ?? []).flatMap(
@@ -54,13 +54,12 @@ const addLinkSessionItems = async (linkToken, io) => {
     } catch (err) {
       // If the webhook and the fallback run at the same time, Plaid may reject the
       // public token that the other one already exchanged.
-      const alreadyStored =
-        err.response?.data?.error_code === 'INVALID_PUBLIC_TOKEN';
+      const alreadyStored = err.body?.error_code === 'INVALID_PUBLIC_TOKEN';
       if (alreadyStored) {
         console.log(`LINK SESSION: ${institution.name} was already stored`);
       } else {
         console.error(
-          `LINK SESSION: could not store ${institution?.name ?? 'an Item'}: ${err.response?.data?.error_message ?? err.message}`
+          `LINK SESSION: could not store ${institution?.name ?? 'an Item'}: ${err.body?.error_message ?? err.message}`
         );
       }
     }

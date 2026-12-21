@@ -169,7 +169,7 @@ The special test credentials **`user_transactions_dynamic`** can be used togethe
 3. When prompted for credentials in the Plaid Link flow, enter:
    - **Username:** `user_transactions_dynamic`
    - **Password:** any non-blank password
-4. An Item will be created with approximately 50 transactions
+4. An Item will be created with 50 transactions per account
 5. Click the **"Refresh Transactions"** button next to the linked bank to simulate new transaction activity
 
 **What happens when you click refresh:**

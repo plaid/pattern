@@ -1,6 +1,6 @@
 /**
  * @file Defines the handler for Item webhooks.
- * https://plaid.com/docs/#item-webhooks
+ * https://plaid.com/docs/api/items/#webhooks
  */
 
 const {

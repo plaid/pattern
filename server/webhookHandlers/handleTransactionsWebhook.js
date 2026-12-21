@@ -1,6 +1,6 @@
 /**
  * @file Defines the handler for Transactions webhooks.
- * https://plaid.com/docs/#transactions-webhooks
+ * https://plaid.com/docs/api/products/transactions/#webhooks
  */
 
 const { retrieveItemByPlaidItemId } = require('../db/queries');

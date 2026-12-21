@@ -50,6 +50,7 @@ const fetchTransactionUpdates = async plaidItemId => {
       access_token: accessToken,
       cursor,
       count: batchSize,
+      options: { personal_finance_category_version: 'v2' },
     };
     const data = await plaid.transactionsSync(request);
     // Add this page of results

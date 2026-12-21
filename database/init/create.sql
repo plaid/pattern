@@ -43,7 +43,7 @@ AS
 -- ITEMS
 -- This table is used to store the items associated with each user. The view returns the same data
 -- as the table, we're just using both to maintain consistency with our other tables. For more info
--- on the Plaid Item schema, see the docs page: https://plaid.com/docs/#item-schema
+-- on the Plaid Item schema, see the docs page: https://plaid.com/docs/api/items/#item-get-response-item
 
 CREATE TABLE items_table
 (
@@ -116,7 +116,7 @@ AS
 -- ACCOUNTS
 -- This table is used to store the accounts associated with each item. The view returns all the
 -- data from the accounts table and some data from the items view. For more info on the Plaid
--- Accounts schema, see the docs page:  https://plaid.com/docs/#account-schema
+-- Accounts schema, see the docs page:  https://plaid.com/docs/api/accounts/#accounts-get-response-accounts
 
 CREATE TABLE accounts_table
 (
@@ -168,7 +168,7 @@ AS
 -- TRANSACTIONS
 -- This table is used to store the transactions associated with each account. The view returns all
 -- the data from the transactions table and some data from the accounts view. For more info on the
--- Plaid Transactions schema, see the docs page: https://plaid.com/docs/#transaction-schema
+-- Plaid Transactions schema, see the docs page: https://plaid.com/docs/api/products/transactions/#transactions-sync-response-added
 
 CREATE TABLE transactions_table
 (

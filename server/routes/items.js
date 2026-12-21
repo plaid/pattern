@@ -132,7 +132,7 @@ router.put(
  * Deletes a single item and related accounts and transactions.
  * Also removes the item from the Plaid API
  * access_token associated with the Item is no longer valid
- * https://plaid.com/docs/#remove-item-request
+ * https://plaid.com/docs/api/items/#itemremove
  * @param {string} itemId the ID of the item.
  * @returns status of 204 if successful
  */
@@ -244,7 +244,7 @@ router.post(
  * -- This endpoint will only work in the sandbox enviornment --
  * Forces an Item into an ITEM_LOGIN_REQUIRED (bad) error state.
  * An ITEM_LOGIN_REQUIRED webhook will be fired after a call to this endpoint.
- * https://plaid.com/docs/#managing-item-states
+ * https://plaid.com/docs/api/sandbox/#sandboxitemreset_login
  *
  * @param {string} itemId the Plaid ID of the item.
  * @return {Object} the response from the Plaid API.

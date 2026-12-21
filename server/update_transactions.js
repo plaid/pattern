@@ -50,6 +50,9 @@ const fetchTransactionUpdates = async plaidItemId => {
       access_token: accessToken,
       cursor,
       count: batchSize,
+      // PFCv2 is the default only for clients enabled for Transactions after
+      // December 3, 2025. Requesting it explicitly gives older clients the same
+      // categories. https://plaid.com/docs/transactions/pfc-migration/
       options: { personal_finance_category_version: 'v2' },
     };
     const data = await plaid.transactionsSync(request);

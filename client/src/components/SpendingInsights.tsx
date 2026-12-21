@@ -21,6 +21,8 @@ const NON_SPENDING_CATEGORIES = [
   'TRANSFER_OUT',
   'LOAN_PAYMENTS',
   'LOAN_DISBURSEMENTS',
+  // Uncategorized transactions; PFCv1 filed these under TRANSFER_IN/TRANSFER_OUT.
+  'OTHER',
 ];
 
 export default function SpendingInsights(props: Props) {

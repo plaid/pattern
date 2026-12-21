@@ -13,6 +13,16 @@ interface Categories {
   [key: string]: number;
 }
 
+// Personal finance category (PFC) primaries that move money rather than spend it.
+// Interest earned is under INCOME.
+const NON_SPENDING_CATEGORIES = [
+  'INCOME',
+  'TRANSFER_IN',
+  'TRANSFER_OUT',
+  'LOAN_PAYMENTS',
+  'LOAN_DISBURSEMENTS',
+];
+
 export default function SpendingInsights(props: Props) {
   // grab transactions from most recent month and filter out transfers and payments
   const transactions = props.transactions;
@@ -23,10 +33,7 @@ export default function SpendingInsights(props: Props) {
         const today = new Date();
         const oneMonthAgo = new Date(new Date().setDate(today.getDate() - 30));
         return (
-          date > oneMonthAgo &&
-          tx.category !== 'Payment' &&
-          tx.category !== 'Transfer' &&
-          tx.category !== 'Interest'
+          date > oneMonthAgo && !NON_SPENDING_CATEGORIES.includes(tx.category)
         );
       }),
     [transactions]

@@ -21,10 +21,13 @@ const NON_SPENDING_CATEGORIES = [
   'TRANSFER_OUT',
   'LOAN_PAYMENTS',
   'LOAN_DISBURSEMENTS',
+  // Uncategorized transactions; PFCv1 filed these under TRANSFER_IN/TRANSFER_OUT.
+  'OTHER',
 ];
 
 export default function SpendingInsights(props: Props) {
-  // grab transactions from most recent month and filter out transfers and payments
+  // grab transactions from most recent month and filter out non-spending
+  // categories: income, transfers, loans, and uncategorized transactions
   const transactions = props.transactions;
   const monthlyTransactions = useMemo(
     () =>

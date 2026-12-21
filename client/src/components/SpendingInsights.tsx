@@ -26,7 +26,8 @@ const NON_SPENDING_CATEGORIES = [
 ];
 
 export default function SpendingInsights(props: Props) {
-  // grab transactions from most recent month and filter out transfers and payments
+  // grab transactions from most recent month and filter out non-spending
+  // categories: income, transfers, loans, and uncategorized transactions
   const transactions = props.transactions;
   const monthlyTransactions = useMemo(
     () =>

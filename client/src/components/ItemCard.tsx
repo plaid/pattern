@@ -140,11 +140,11 @@ const ItemCard = (props: Props) => {
           </div>
           <div className="item-card__column-2">
             {isGoodState ? (
-              <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-400 text-blue-900">
+              <span className="inline-flex items-center px-2 py-1 rounded-lg text-xs font-medium bg-sky-200 text-sky-1000">
                 Updated
               </span>
             ) : (
-              <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-red-200 text-red-900">
+              <span className="inline-flex items-center px-2 py-1 rounded-lg text-xs font-medium bg-product-red-200 text-product-red-700">
                 Login Required
               </span>
             )}
@@ -186,7 +186,7 @@ const ItemCard = (props: Props) => {
         <Callout>
           No transactions or accounts have been retrieved for this item. See the{' '}
           <a
-            className="text-blue-900 underline hover:text-blue-1000"
+            className="text-sky-700 underline hover:text-sky-1000"
             href="https://github.com/plaid/pattern/blob/master/docs/troubleshooting.md"
           >
             {' '}

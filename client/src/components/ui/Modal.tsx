@@ -28,7 +28,7 @@ export function Modal({ isOpen, onRequestClose, children }: ModalProps) {
   return createPortal(
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-sky-1000/60"
       onClick={e => {
         if (e.target === overlayRef.current) onRequestClose();
       }}
@@ -36,7 +36,7 @@ export function Modal({ isOpen, onRequestClose, children }: ModalProps) {
       <div
         role="dialog"
         aria-modal="true"
-        className="bg-white rounded shadow-md max-w-[500px] w-[90%] max-h-[90vh] overflow-auto relative z-[1001]"
+        className="bg-white rounded-lg shadow-md max-w-[500px] w-[90%] max-h-[90vh] overflow-auto relative z-[1001]"
       >
         {children}
       </div>

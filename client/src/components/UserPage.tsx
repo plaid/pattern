@@ -125,7 +125,7 @@ const UserPage = () => {
     <div>
       <Link
         to="/"
-        className="text-sm text-black-700 uppercase tracking-wider hover:text-black-1000 no-underline"
+        className="text-sm text-sky-800 uppercase tracking-wider hover:text-sky-1000 no-underline"
       >
         BACK TO LOGIN
       </Link>

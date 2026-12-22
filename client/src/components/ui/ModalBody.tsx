@@ -27,7 +27,7 @@ export function ModalBody({
           role="status"
           aria-label="Loading"
         >
-          <div className="animate-spin h-8 w-8 border-4 border-black-300 border-t-black-1000 rounded-full" />
+          <div className="animate-spin h-8 w-8 border-4 border-sky-200 border-t-sky-1000 rounded-full" />
         </div>
       ) : (
         <>

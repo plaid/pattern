@@ -16,7 +16,7 @@ export function TextInput({
       {label && (
         <label
           htmlFor={id}
-          className="block text-sm font-medium text-black-800 mb-1"
+          className="block text-sm font-medium text-sky-800 mb-1"
         >
           {label}
         </label>
@@ -24,7 +24,7 @@ export function TextInput({
       <input
         type={type}
         id={id}
-        className="w-full border border-black-400 rounded px-3 py-2 text-base bg-white focus:outline-none focus:border-blue-800 focus:ring-1 focus:ring-blue-800 placeholder:text-black-600 placeholder:opacity-70 transition-colors"
+        className="w-full border border-sky-200 rounded-lg px-3 py-2 text-base bg-white focus:outline-none focus:border-sky-700 focus:ring-1 focus:ring-sky-700 placeholder:text-sky-800 placeholder:opacity-70 transition-colors"
         {...rest}
       />
     </div>

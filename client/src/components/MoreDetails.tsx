@@ -44,7 +44,7 @@ export function MoreDetails(props: Props) {
     // handleSetBadState uses sandbox/item/reset_login to send the ITEM_LOGIN_REQUIRED webhook;
     // app responds to this webhook by setting item to "bad" state (server/webhookHandlers/handleItemWebhook.js)
     <button
-      className="menuOption block w-full text-left px-4 py-2 hover:bg-black-200 cursor-pointer"
+      className="menuOption block w-full text-left px-4 py-2 hover:bg-sky-100 cursor-pointer"
       onClick={props.handleSetBadState}
     >
       Test Item Login Required Webhook
@@ -53,7 +53,7 @@ export function MoreDetails(props: Props) {
     // item is in "bad" state;  launch link to login and return to "good" state
     <div>
       <button
-        className="menuOption block w-full text-left px-4 py-2 hover:bg-black-200 cursor-pointer"
+        className="menuOption block w-full text-left px-4 py-2 hover:bg-sky-100 cursor-pointer"
         onClick={initiateLink}
       >
         Update Login
@@ -78,10 +78,10 @@ export function MoreDetails(props: Props) {
     <div className="more-details" ref={refToMenu}>
       {icon}
       {menuShown && (
-        <div className="absolute right-0 top-full z-10 bg-white border border-black-300 rounded shadow-md min-w-[200px]">
+        <div className="absolute right-0 top-full z-10 bg-white border border-sky-200 rounded-lg shadow-md min-w-[200px]">
           {linkChoice}
           <button
-            className="menuOption2 block w-full text-left px-4 py-2 hover:bg-black-200 cursor-pointer"
+            className="menuOption2 block w-full text-left px-4 py-2 hover:bg-sky-100 cursor-pointer"
             onClick={props.handleDelete}
           >
             Remove

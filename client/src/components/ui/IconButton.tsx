@@ -18,7 +18,7 @@ export function IconButton({
       type="button"
       aria-label={accessibilityLabel}
       onClick={onClick}
-      className={`inline-flex items-center justify-center p-1 rounded hover:bg-black-200 transition-colors cursor-pointer ${className}`}
+      className={`inline-flex items-center justify-center p-1 rounded-lg hover:bg-sky-100 transition-colors cursor-pointer ${className}`}
     >
       {icon}
     </button>

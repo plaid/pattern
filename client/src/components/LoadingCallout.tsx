@@ -17,7 +17,7 @@ export default function LoadingCallout() {
         <Callout>
           Transactions webhooks not received. See the{' '}
           <a
-            className="text-blue-900 underline hover:text-blue-1000"
+            className="text-sky-700 underline hover:text-sky-1000"
             href="https://github.com/plaid/pattern/blob/master/docs/troubleshooting.md"
           >
             {' '}

@@ -1,17 +1,15 @@
-$white: #ffffff;
-$black100: #fafafa;
-$black200: #f6f6f6;
-$black400: #dcdcdc;
-$black600: #949494;
-$black1000: #111111;
-$red800: #f44e66;
-$blue600: #63daff;
+$white: var(--color-white);
+$sky200: var(--color-sky-200);
+$sky400: var(--color-sky-400);
+$sky800: var(--color-sky-800);
+$sky1000: var(--color-sky-1000);
+$red: var(--color-product-red-600);
 
 $unit: 0.8rem;
-$border: 1px solid $black200;
-$border-radius: 0.2rem;
-$shadow-xsmall: 0 0.2rem 0.4rem 0 rgba(17, 17, 17, 0.08);
-$shadow-medium: 0 0.8rem 1.6rem 0 rgba(17, 17, 17, 0.08);
+$border: 1px solid $sky200;
+$border-radius: 0.5rem;
+$shadow-xsmall: 0 0.2rem 0.4rem 0 rgba(0, 23, 46, 0.08);
+$shadow-medium: 0 0.8rem 1.6rem 0 rgba(0, 23, 46, 0.08);
 $font-stack-monospace: Inconsolata, Consolas, Courier, monospace;
 
 /*
@@ -39,7 +37,7 @@ shared styles
 */
 .bottom-border-content {
   overflow: hidden;
-  border-bottom: 1px solid $black1000;
+  border-bottom: 1px solid $sky1000;
   margin-bottom: 4 * $unit;
   padding-bottom: 4 * $unit;
 }
@@ -85,11 +83,11 @@ shared styles
 }
 
 .Toastify__toast--error.toast__background {
-  background: $red800;
+  background: $red;
 }
 
 .Toastify__toast-body {
-  color: $black1000;
+  color: $sky1000;
   font-size: 1rem;
   white-space: pre-line;
   padding-left: $unit;
@@ -208,7 +206,7 @@ Item overview
 
 .item-card {
   padding: 0 $unit 0 0;
-  background-color: $black100;
+  background-color: $white;
   border-bottom: $border;
   box-shadow: $shadow-medium;
   display: grid;
@@ -386,7 +384,7 @@ net worth
 
 .netWorthText {
   font-size: 1rem;
-  color: $black600;
+  color: $sky800;
 }
 
 .netWorthContainer {
@@ -466,7 +464,7 @@ Monthly Spending
 .monthlySpendingText {
   margin-bottom: 4 * $unit;
   font-size: 1rem;
-  color: $black600;
+  color: $sky800;
 }
 .recharts-wrapper {
   margin: 0 2 * $unit;

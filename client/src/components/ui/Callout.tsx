@@ -13,10 +13,10 @@ export function Callout({
   style,
   children,
 }: CalloutProps) {
-  const base = 'rounded border p-4 text-sm';
+  const base = 'rounded-lg border p-4 text-sm';
   const variant = warning
-    ? 'bg-yellow-200 border-yellow-600 text-black-900'
-    : 'bg-blue-200 border-blue-600 text-black-900';
+    ? 'bg-yellow-200 border-yellow-450 text-sky-1000'
+    : 'bg-sky-100 border-sky-200 text-sky-1000';
 
   return (
     <div className={`${base} ${variant} ${className}`} style={style}>

@@ -11,20 +11,7 @@ const {
   updateItemTransactionsCursor,
 } = require('./db/queries');
 
-/**
- * Fetches transactions from the Plaid API for a given item.
- *
- * @param {string} plaidItemId the Plaid ID for the item.
- * @returns {Object{}} an object containing transactions and a cursor.
- */
-const fetchTransactionUpdates = async plaidItemId => {
-  // the transactions endpoint is paginated, so we may need to hit it multiple times to
-  // retrieve all available transactions.
-
-  // get the access token based on the plaid item id
-  const { plaid_access_token: accessToken, transactions_cursor: lastCursor } =
-    await retrieveItemByPlaidItemId(plaidItemId);
-
+const fetchPages = async (accessToken, lastCursor) => {
   let cursor = lastCursor;
 
   // New transaction updates since "cursor"
@@ -66,6 +53,24 @@ const fetchTransactionUpdates = async plaidItemId => {
   }
   /* eslint-enable no-await-in-loop */
   return { added, modified, removed, cursor, accessToken };
+};
+
+const fetchTransactionUpdates = async plaidItemId => {
+  const { plaid_access_token: accessToken, transactions_cursor: lastCursor } =
+    await retrieveItemByPlaidItemId(plaidItemId);
+
+  try {
+    return await fetchPages(accessToken, lastCursor);
+  } catch (err) {
+    if (
+      err.body?.error_code !== 'TRANSACTIONS_SYNC_MUTATION_DURING_PAGINATION'
+    ) {
+      throw err;
+    }
+    // Discard every page from the invalidated update. Restart once from the
+    // original cursor, then let a second failure reach the webhook handler.
+    return fetchPages(accessToken, lastCursor);
+  }
 };
 
 /**
